@@ -4,195 +4,611 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CookieSMP | Veda</title>
-<meta name="description" content="CookieSMP resmi kapanış duyurusu. Bize eşlik eden herkese teşekkür ederiz.">
+<meta name="theme-color" content="#100b09">
+<title>CookieSMP | Bir Efsanenin Sonu</title>
+<meta name="description" content="CookieSMP resmi veda sayfası. Birlikte oluşturduğumuz hikaye için teşekkürler.">
 
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
- --bg:#1a0f0a;
- --p:#2a1810;
- --line:#5a3822;
+ --bg:#100b09;
+ --panel:#1d1410;
+ --panel2:#281a13;
  --gold:#ffb52e;
- --gd:#c47f0a;
+ --orange:#df7927;
  --cream:#fff1d6;
- --red:#ff5a52;
+ --muted:#b8a393;
+ --line:#493022;
+ --red:#ff655d;
 }
-* {box-sizing:border-box;margin:0}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
 body {
- font-family:"Nunito",sans-serif;
  background:var(--bg);
- background-image:radial-gradient(circle at 15% 0,#3a2216,transparent 45%),
- radial-gradient(circle at 90% 25%,#2d1a2a,transparent 40%);
  color:var(--cream);
+ font-family:"Nunito",sans-serif;
  line-height:1.7;
- min-height:100vh;
- display:flex;
- flex-direction:column;
+ overflow-x:hidden;
 }
-.px,h1,h2 {
+
+body:before {
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ background:
+ radial-gradient(ellipse at 15% 5%,#6a321b35,transparent 40%),
+ radial-gradient(ellipse at 90% 50%,#a05b1920,transparent 40%),
+ linear-gradient(180deg,#100b09,#17100c);
+}
+
+a {color:inherit;text-decoration:none}
+
+.wrap {width:min(1100px,calc(100% - 40px));margin:auto}
+
+.pixel {
  font-family:"Press Start 2P",monospace;
- line-height:1.6;
+ line-height:1.7;
 }
-.wrap {max-width:950px;margin:auto;padding:0 20px}
-nav {
- background:#140b07;
- border-bottom:4px solid var(--line);
+
+.topbar {
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:#100b09eF;
+ border-bottom:1px solid #ffffff12;
+ backdrop-filter:blur(14px);
 }
-nav .wrap {
- min-height:65px;
+
+.nav {
+ min-height:76px;
  display:flex;
  align-items:center;
- justify-content:center;
+ justify-content:space-between;
+ gap:20px;
 }
-.logo {
+
+.brand {
+ display:flex;
+ align-items:center;
+ gap:12px;
  color:var(--gold);
  font-family:"Press Start 2P",monospace;
- font-size:clamp(.7rem,3vw,1rem);
+ font-size:12px;
 }
+
+.cookie-icon {
+ font-size:30px;
+ filter:drop-shadow(0 5px 8px #ff9c2c55);
+}
+
+.nav-label {
+ color:var(--muted);
+ font-weight:800;
+ font-size:13px;
+ letter-spacing:2px;
+}
+
 .hero {
+ min-height:670px;
+ display:grid;
+ place-items:center;
  text-align:center;
- padding:65px 0 45px;
+ position:relative;
+ padding:90px 0 85px;
 }
-.cookie {font-size:75px;animation:bob 2.5s infinite}
-@keyframes bob {50%{transform:translateY(-10px)}}
-h1 {
+
+.hero-content {max-width:850px}
+
+.eyebrow {
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ padding:8px 15px;
+ border:1px solid #ffb52e55;
+ background:#ffb52e0c;
+ border-radius:50px;
  color:var(--gold);
- font-size:clamp(1.7rem,6vw,3rem);
- text-shadow:4px 4px 0 var(--gd),7px 7px 0 #000;
- margin:22px 0;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:2px;
 }
-.subtitle {
- font-size:1.1rem;
- max-width:620px;
- margin:0 auto;
- opacity:.85;
+
+.eyebrow span {
+ width:7px;height:7px;
+ background:var(--red);
+ border-radius:50%;
+ box-shadow:0 0 12px var(--red);
 }
-.notice {
- max-width:680px;
- margin:35px auto;
- padding:28px 22px;
- background:var(--p);
- border:4px solid var(--red);
- box-shadow:8px 8px 0 #000;
+
+.hero-cookie {
+ font-size:105px;
+ margin:30px 0 10px;
+ display:block;
+ filter:drop-shadow(0 15px 25px #d77d2b44);
+ animation:float 3s ease-in-out infinite;
 }
-.notice h2 {
- color:var(--red);
- font-size:clamp(.9rem,3.5vw,1.3rem);
+
+@keyframes float {
+ 0%,100% {transform:translateY(0) rotate(-4deg)}
+ 50% {transform:translateY(-14px) rotate(4deg)}
+}
+
+h1 {
+ font-family:"Press Start 2P",monospace;
+ color:var(--gold);
+ font-size:clamp(30px,7vw,65px);
+ line-height:1.4;
+ text-shadow:0 5px 0 #9c5415,0 12px 35px #ff9e2633;
+ margin:10px 0;
+}
+
+.hero-sub {
+ color:var(--muted);
+ font-size:clamp(15px,2.5vw,19px);
+ max-width:590px;
+ margin:15px auto 30px;
+}
+
+.hero-status {
+ display:inline-block;
+ padding:11px 20px;
+ background:#ff655d12;
+ border:1px solid #ff655d55;
+ border-radius:9px;
+ color:#ff8880;
+ font-weight:900;
+ font-size:13px;
+ letter-spacing:1px;
+}
+
+.scroll {
+ display:block;
+ margin-top:55px;
+ color:#8d7665;
+ font-size:11px;
+ letter-spacing:3px;
+ font-weight:900;
+}
+
+section {padding:95px 0}
+
+.section-head {margin-bottom:35px}
+
+.kicker {
+ color:var(--orange);
+ font-weight:900;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-bottom:12px;
+}
+
+h2 {
+ font-family:"Press Start 2P",monospace;
+ font-size:clamp(17px,3vw,25px);
+ line-height:1.7;
+ color:var(--gold);
+}
+
+.description {
+ color:var(--muted);
+ max-width:650px;
+ margin-top:12px;
+}
+
+.announcement {
+ background:
+ linear-gradient(120deg,#2c1b12,#1c120e);
+ border:1px solid #ffb52e55;
+ border-radius:18px;
+ padding:clamp(25px,5vw,48px);
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 25px 70px #0006;
+}
+
+.announcement:after {
+ content:"🍪";
+ position:absolute;
+ right:-20px;
+ bottom:-60px;
+ font-size:190px;
+ opacity:.055;
+ transform:rotate(-20deg);
+ pointer-events:none;
+}
+
+.announcement-tag {
+ display:inline-block;
+ background:#ff655d18;
+ color:#ff8077;
+ padding:5px 12px;
+ border-radius:5px;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:2px;
  margin-bottom:18px;
 }
-.notice p {margin:12px 0}
-.thanks {
- margin-top:35px;
- padding:25px;
- background:var(--p);
- border:4px solid var(--line);
- box-shadow:6px 6px 0 #000;
+
+.announcement h2 {
+ color:var(--cream);
+ margin-bottom:18px;
 }
-.thanks h2 {
- color:var(--gold);
- font-size:1rem;
- margin-bottom:15px;
+
+.announcement p {
+ color:#cbb9a9;
+ max-width:690px;
+ margin:12px 0;
 }
-.thanks p {opacity:.9}
-.divider {
- height:4px;
- background:var(--line);
- margin:30px 0;
+
+.announcement strong {color:var(--gold)}
+
+.stats {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+ margin-top:20px;
 }
-.quote {
- color:var(--gold);
- font-weight:800;
- font-size:1.1rem;
- margin:25px 0;
-}
-footer {
- margin-top:auto;
- background:#140b07;
- border-top:4px solid var(--line);
+
+.stat {
+ padding:27px 15px;
  text-align:center;
- padding:25px 15px;
- font-size:.85rem;
- opacity:.8;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:13px;
+ transition:.25s;
 }
+
+.stat:hover {
+ transform:translateY(-5px);
+ border-color:var(--gold);
+}
+
+.stat-number {
+ color:var(--gold);
+ font-family:"Press Start 2P",monospace;
+ font-size:clamp(19px,4vw,30px);
+ margin-bottom:12px;
+}
+
+.stat-label {
+ color:var(--muted);
+ font-weight:800;
+ font-size:13px;
+}
+
+.timeline {
+ position:relative;
+ display:grid;
+ gap:15px;
+}
+
+.timeline-item {
+ display:flex;
+ gap:20px;
+ align-items:flex-start;
+ padding:23px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:12px;
+}
+
+.timeline-icon {
+ width:45px;
+ height:45px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ background:#ffb52e12;
+ border:1px solid #ffb52e35;
+ border-radius:10px;
+ font-size:22px;
+}
+
+.timeline-item h3 {
+ color:var(--gold);
+ font-size:16px;
+ margin-bottom:5px;
+}
+
+.timeline-item p {
+ color:var(--muted);
+ font-size:14px;
+}
+
+.memory {
+ text-align:center;
+ padding:65px 25px;
+ background:linear-gradient(140deg,#392217,#1c120e);
+ border:1px solid #70452c;
+ border-radius:18px;
+}
+
+.memory-icon {font-size:55px;margin-bottom:18px}
+
+.memory h2 {margin-bottom:20px}
+
+.memory p {
+ max-width:650px;
+ margin:auto;
+ color:#cbb9a9;
+}
+
+.quote {
+ margin-top:28px;
+ color:var(--gold);
+ font-weight:900;
+ font-size:20px;
+}
+
+.end {
+ text-align:center;
+ padding:75px 20px 90px;
+}
+
+.end .cookie-icon {font-size:42px}
+
+.end h2 {
+ margin:15px 0;
+ font-size:clamp(16px,3vw,23px);
+}
+
+.end p {color:var(--muted)}
+
+footer {
+ border-top:1px solid var(--line);
+ background:#0b0706;
+ padding:28px 15px;
+ text-align:center;
+ color:#8e7b6d;
+ font-size:12px;
+}
+
 footer strong {color:var(--gold)}
+
+.reveal {
+ opacity:0;
+ transform:translateY(20px);
+ transition:opacity .7s,transform .7s;
+}
+
+.reveal.show {
+ opacity:1;
+ transform:translateY(0);
+}
+
+@media(max-width:650px) {
+ .nav {min-height:65px}
+ .nav-label {font-size:10px;letter-spacing:1px}
+ .hero {min-height:590px;padding:65px 0}
+ .hero-cookie {font-size:80px}
+ section {padding:65px 0}
+ .stats {grid-template-columns:1fr}
+ .timeline-item {padding:17px;gap:13px}
+ .timeline-icon {width:38px;height:38px}
+ .announcement:after {font-size:120px}
+}
+
 @media(prefers-reduced-motion:reduce) {
- .cookie {animation:none}
+ *,*:before,*:after {
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+ }
+ .reveal {opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 
-<nav>
- <div class="wrap">
-  <div class="logo">🍪 COOKIESMP</div>
+<div class="topbar">
+ <div class="wrap nav">
+  <div class="brand">
+   <span class="cookie-icon">🍪</span>
+   COOKIESMP
+  </div>
+  <div class="nav-label">RESMİ VEDA SAYFASI</div>
  </div>
-</nav>
+</div>
+
+<header class="hero">
+ <div class="wrap hero-content">
+  <div class="eyebrow"><span></span> BİR DÖNEMİN SONU</div>
+
+  <span class="hero-cookie">🍪</span>
+
+  <h1>CookieSMP</h1>
+
+  <p class="hero-sub">
+   Birlikte başladık, birlikte büyüdük.
+   Şimdi ise güzel anılarla veda ediyoruz.
+  </p>
+
+  <div class="hero-status">● SUNUCUMUZ KAPANDI</div>
+
+  <span class="scroll">HİKÂYEMİZİ KEŞFET ↓</span>
+ </div>
+</header>
 
 <main>
- <header class="hero">
-  <div class="wrap">
 
-   <div class="cookie">🍪</div>
+<section>
+ <div class="wrap reveal">
+  <div class="section-head">
+   <div class="kicker">01 / DUYURU</div>
+   <h2>Her şeyin bir sonu var.</h2>
+   <p class="description">CookieSMP hakkında resmi bilgilendirme.</p>
+  </div>
 
-   <h1>CookieSMP</h1>
+  <div class="announcement">
+   <div class="announcement-tag">ÖNEMLİ DUYURU</div>
 
-   <p class="subtitle">
-    Her güzel hikâyenin bir sonu vardır.
-    Bizim hikâyemiz de burada sona eriyor.
+   <h2>CookieSMP artık kapalı.</h2>
+
+   <p>
+    Değerli CookieSMP oyuncuları,
    </p>
 
-   <div class="notice">
-    <h2>⚠ SUNUCUMUZ KAPANDI</h2>
+   <p>
+    Yaklaşık beş ay boyunca birlikte büyüttüğümüz
+    CookieSMP projesi faaliyetlerini durdurmuştur.
+    Sunucumuz artık oyuncuların erişimine açık değildir.
+   </p>
 
-    <p>
-     Değerli CookieSMP oyuncuları,
-    </p>
+   <p>
+    Bu süreçte bizimle olan, sunucuda emek veren,
+    arkadaşlıklar kuran ve topluluğumuzu büyüten
+    herkese teşekkür ederiz.
+   </p>
 
-    <p>
-     CookieSMP sunucumuz faaliyetlerini durdurmuştur.
-     Sunucumuz artık erişime açık değildir.
-    </p>
+   <p>
+    Bu yalnızca bir sunucunun kapanışı değil,
+    birlikte yazdığımız uzun bir hikâyenin sonudur.
+   </p>
 
-    <p>
-     Bu karar bizim için kolay olmadı.
-     Birlikte oluşturduğumuz topluluğa ve yaşadığımız
-     güzel anılara veda ediyoruz.
-    </p>
+   <p><strong>İyi ki CookieSMP ailesinin bir parçası oldunuz.</strong></p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap reveal">
+  <div class="section-head">
+   <div class="kicker">02 / BAŞARILARIMIZ</div>
+   <h2>Birlikte başardık.</h2>
+   <p class="description">
+    Küçük bir başlangıçtan büyük bir topluluğa uzanan yolculuk.
+   </p>
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <div class="stat-number">750+</div>
+    <div class="stat-label">Kayıtlı Oyuncu</div>
    </div>
 
-   <div class="thanks">
-    <h2>❤️ TEŞEKKÜRLER</h2>
+   <div class="stat">
+    <div class="stat-number">5 AY</div>
+    <div class="stat-label">Birlikte Geçen Zaman</div>
+   </div>
 
-    <p>
-     Sunucumuza katılan, emek veren, arkadaşlık kuran,
-     etkinliklerimize katılan ve CookieSMP'yi büyüten
-     herkese sonsuz teşekkürler.
-    </p>
+   <div class="stat">
+    <div class="stat-number">∞</div>
+    <div class="stat-label">Güzel Anılar</div>
+   </div>
+  </div>
+ </div>
+</section>
 
-    <div class="divider"></div>
+<section>
+ <div class="wrap reveal">
+  <div class="section-head">
+   <div class="kicker">03 / YOLCULUĞUMUZ</div>
+   <h2>Bir sunucudan fazlası.</h2>
+   <p class="description">
+    CookieSMP'nin arkasında emek, zaman ve bir topluluk vardı.
+   </p>
+  </div>
 
-    <p class="quote">
-     "Bir sunucu kapanabilir ama anılar kalır."
-    </p>
+  <div class="timeline">
 
-    <p>
-     CookieSMP ailesinin bir parçası olduğunuz için
-     teşekkür ederiz.
-    </p>
+   <div class="timeline-item">
+    <div class="timeline-icon">🌱</div>
+    <div>
+     <h3>Küçük Bir Başlangıç</h3>
+     <p>Her şey Aternos üzerinde, birkaç oyuncu ve büyük hayallerle başladı.</p>
+    </div>
+   </div>
+
+   <div class="timeline-item">
+    <div class="timeline-icon">🚀</div>
+    <div>
+     <h3>Büyüyen Topluluk</h3>
+     <p>Yeni oyuncular, etkinlikler, dostluklar ve unutulmaz anlar birikti.</p>
+    </div>
+   </div>
+
+   <div class="timeline-item">
+    <div class="timeline-icon">🏆</div>
+    <div>
+     <h3>750+ Oyuncuya Ulaştık</h3>
+     <p>CookieSMP, küçük başlangıcından çok daha büyük bir topluluğa dönüştü.</p>
+    </div>
+   </div>
+
+   <div class="timeline-item">
+    <div class="timeline-icon">🍂</div>
+    <div>
+     <h3>Veda Zamanı</h3>
+     <p>Birlikte geçirdiğimiz zaman sona erdi. Geriye güzel anılar kaldı.</p>
+    </div>
    </div>
 
   </div>
- </header>
+ </div>
+</section>
+
+<section>
+ <div class="wrap reveal">
+  <div class="memory">
+   <div class="memory-icon">❤️</div>
+   <div class="kicker">04 / SON BİR TEŞEKKÜR</div>
+
+   <h2>Bu hikâyenin parçasıydın.</h2>
+
+   <p>
+    Bazen bir oyun sunucusu yalnızca bloklardan ve
+    eşyalardan ibaret değildir. İnsanların tanıştığı,
+    beraber güldüğü ve anılar biriktirdiği bir yerdir.
+   </p>
+
+   <p style="margin-top:15px">
+    CookieSMP'yi CookieSMP yapan herkese teşekkürler.
+    Siz olmasaydınız bu hikâye böyle olmazdı.
+   </p>
+
+   <div class="quote">
+    "Bir sunucu kapanır, anılar kalır."
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="end">
+ <div class="cookie-icon">🍪</div>
+ <h2>GÖRÜŞMEK ÜZERE.</h2>
+ <p>CookieSMP Yönetimi tarafından hazırlanmıştır.</p>
+</div>
+
 </main>
 
 <footer>
  <strong>© 2026 CookieSMP</strong>
- <p>Birlikte yazdığımız hikâye için teşekkürler. 🍪</p>
- <p>CookieSMP Yönetimi</p>
+ <p>Bu proje artık aktif değildir.</p>
+ <p>Mojang Studios veya Microsoft ile bağlantılı değildir.</p>
 </footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting) {
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+ observer.observe(el);
+});
+</script>
 
 </body>
 </html>
